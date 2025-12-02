@@ -1,0 +1,105 @@
+body {
+  font-size: 16px;
+}
+
+/* Contenedor del Papá Noel (antes: árbol) */
+.tree-container {
+  width: 92vw !important;
+  height: 62vw !important;
+  max-width: 98vw;
+  max-height: 80vw;
+  min-width: 180px;
+  min-height: 180px;
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.tree-container svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Animación de movimiento y escalado cuando inicia */
+.tree-container svg.move-and-scale {
+  transition: transform 1.2s cubic-bezier(.77,0,.18,1);
+  transform: translateY(60px) scale(1.18);
+}
+
+/* Texto dedicatorio */
+.dedication-text {
+  position: absolute;
+  top: 7vw;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 92vw;
+  font-size: 1rem;
+  text-align: center;
+  color: #000000;
+  font-family: 'Courier New', Courier, monospace;
+  white-space: pre-line;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Firma */
+.signature {
+  position: static;
+  display: block;
+  margin: 2em auto 0 auto;
+  font-size: 1.2rem;
+  color: #e60026;
+  opacity: 0;
+  z-index: 5;
+  white-space: pre;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.7s;
+}
+
+@media (max-width: 700px) {
+  .signature {
+    position: static;
+    display: block;
+    margin: 2em auto 0 auto;
+    font-size: 1.2rem;
+    text-align: center;
+  }
+}
+
+/* Cuenta regresiva */
+.countdown {
+  position: fixed;
+  left: 50%;
+  bottom: 12vw;
+  transform: translateX(-50%);
+  font-size: 0.95rem;
+  min-width: 65vw;
+  max-width: 90vw;
+  text-align: center;
+  padding: 0.6em 0.8em;
+  border-radius: 1em;
+  background: #ffffffcc;
+  box-shadow: 0 2px 8px #e6002611;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+  transition: opacity 0.8s cubic-bezier(.77,0,.18,1), transform 0.8s cubic-bezier(.77,0,.18,1);
+  transform: translateX(-50%) translateY(30px);
+}
+
+.countdown.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Copos flotantes (antes pétalos) */
+.floating-petal {
+  width: 14px;
+  height: 14px;
+}
